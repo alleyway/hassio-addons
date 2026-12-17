@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
 # Official Urbit runtime. Published for linux/amd64 only.
-# v5.0-697fc95 is the image currently tagged "edge" (2026-11-18).
+# v5.0-cba2573 is the image currently tagged "edge" (2026-12-17).
 # Bump this pin to move the ship to a newer Vere. Do not downgrade a booted pier.
-FROM tloncorp/vere:v5.0-697fc95
+FROM tloncorp/vere:v5.0-cba2573
 
 ARG BUILD_ARCH
 ARG BUILD_VERSION

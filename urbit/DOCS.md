@@ -4,7 +4,7 @@ Runs one [Urbit](https://urbit.org) ship with the official [`tloncorp/vere`](htt
 
 The image is linux/amd64 only. This add-on will not install on aarch64 (Raspberry Pi, Home Assistant Green, Home Assistant Yellow).
 
-The pinned runtime is `v5.0-697fc95`, which is the image tagged `edge` as of 2026-11-18. That is the current Vere edge channel, not the older `latest` tag. Do not downgrade a pier that has already booted on this runtime.
+The pinned runtime is `v5.0-cba2573`, which is the image tagged `edge` as of 2026-12-17. That is the current Vere edge channel. Do not downgrade a pier that has already booted on a newer runtime.
 
 ## Before you start
 
@@ -59,6 +59,14 @@ Set `boot_comet` to `true` and start the add-on. Vere creates a comet and names 
 `boot_comet` does nothing once a pier exists.
 
 ## Login code
+
+**Troubleshooting login issues:**
+
+1. Wait for the log message `http: web interface live` and then `Landscape login code written to the app config folder as login-code.txt`.
+2. Open the add-on's **Configuration** tab in Home Assistant, then click the folder icon (or use the File editor add-on) to access the `app_config` / `addon_configs` folder for this add-on. Look for `login-code.txt`. Copy the exact 4-word code (e.g. `word-word-word-word`).
+3. Open the Web UI. It should prompt for the login code. Paste it exactly (no extra spaces or quotes).
+4. If no `login-code.txt` appears after 10-30 minutes, check the add-on **Log** tab for errors. Set `log_code: true` and `log_level: debug` to see more. Restart the add-on.
+5. The code can also be retrieved inside the ship with `+code` once you have Dojo access.
 
 When the ship is up, the add-on writes the Landscape login code to `login-code.txt` in the app config folder. The log says when that file is written. It does not print the code unless `log_code` is on.
 
@@ -127,7 +135,9 @@ Stopping the add-on sends Vere a shutdown and waits up to 180 seconds for the sn
 
 ## Updating Vere
 
-The runtime tag is pinned in `urbit/Dockerfile`. Moving to a newer `tloncorp/vere` tag is an add-on update: change the pin, bump `version` in `config.yaml`, and release. The pier stays in the data folder and is picked up by the new binary.
+The runtime tag is pinned in `urbit/Dockerfile`. This add-on is now at `v5.0-cba2573` (Dec 2026 `edge`). Moving to a newer `tloncorp/vere` tag is an add-on update: change the pin, bump `version` in `config.yaml`, and release. The pier stays in the data folder and is picked up by the new binary.
+
+Recent Vere v5.0 builds have improved the reliability of `/bin/get_urbit_code`, which this add-on uses to write your Landscape login code to `login-code.txt`.
 
 Do not point the pin at an older tag than the one that last booted the pier.
 

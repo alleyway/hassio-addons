@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Urbit
-version: "0.1.0"
+version: "0.2.0"
 slug: urbit
 description: Run an Urbit ship with the official Vere runtime
 url: "https://github.com/alleyway/hassio-addons/tree/main/urbit"
@@ -15,7 +15,7 @@ boot: manual
 timeout: 180
 # A copy of a live pier is not a safe backup, and two copies must never boot.
 backup: cold
-homeassistant: "2026.1"
+homeassistant: "2026.6"
 # The image has no s6-overlay. Docker's init reaps Vere's worker process.
 init: true
 map:
